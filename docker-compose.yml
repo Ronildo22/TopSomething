@@ -1,0 +1,28 @@
+services:
+
+  postgres:
+
+    container_name: topsomething_database_postgres
+
+    image: postgres:15.15-alpine3.22
+
+    volumes:
+      - postgres_data_volume:/var/lib/postgresql/data
+
+    networks:
+      - top_something_network
+
+    env_file:
+      - .env
+
+
+volumes:
+
+  postgres_data_volume:
+    name: postgres_data_volume
+
+
+networks:
+
+  top_something_network:
+    name: top_something_network

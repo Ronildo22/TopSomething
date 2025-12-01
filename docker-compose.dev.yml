@@ -1,0 +1,12 @@
+services:
+
+  postgres:
+
+    env_file:
+      - .env.dev
+
+    ports:
+      - "5432:5432"
+
+    profiles:
+      - dev

@@ -8,8 +8,17 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
-    "fastapi[standard] (>=0.120.4,<0.121.0)"
+    "fastapi[standard] (>=0.120.4,<0.121.0)",
+    "pydantic (>=2.12.3,<3.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "psycopg2 (>=2.9.11,<3.0.0)",
+    "alembic (>=1.17.2,<2.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "pydantic-settings (>=2.12.0,<3.0.0)",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.poetry]
 packages = [{include = "app", from = "src"}]
@@ -28,12 +37,15 @@ dev = [
 
 [tool.ruff]
 line-length = 79
+extend-exclude = ['migrations']
 
 [tool.ruff.lint]
 preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
 
-[tool.ruff.format]
+[tool.ruff.format] 
 preview = true
+quote-style = 'single'
 
 [tool.pytest.ini_options]
 pythonpath = "."
@@ -42,6 +54,9 @@ pythonpath = "."
 lint = 'ruff check'
 pre_format = 'ruff check --fix'
 format = 'ruff format'
-run = 'fastapi dev src/app/v1/app.py'
+run = 'fastapi dev src/app/app.py'
 pre_test = 'task lint'
-test = 'pytest -s -x --cov=fast_zero -vv'
+test = 'pytest -s -x --cov=src -vv'
+post_test = 'coverage html'
+dev_up = 'docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile dev up -d'
+dev_down = 'docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile dev down'
