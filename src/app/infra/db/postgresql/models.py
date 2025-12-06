@@ -38,7 +38,10 @@ class Player:
     username: Mapped[str] = mapped_column(
         String(20), unique=True, nullable=False
     )
-    password: Mapped[str] = mapped_column(String(30), nullable=False)
+    password: Mapped[str] = mapped_column(String(30), nullable=True)
+    is_guest: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )
     total_votes_received: Mapped[int] = mapped_column(
         Integer, default=0, nullable=False
     )
